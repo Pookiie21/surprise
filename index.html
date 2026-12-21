@@ -78,13 +78,12 @@ h1 { font-size: 34px; font-weight: 800; letter-spacing: -.8px; line-height: 1.1;
 .etapes li::before { content: counter(e); position: absolute; left: 14px; top: 13px; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--orange)); color: #fff; font-weight: 800; display: grid; place-items: center; }
 .etapes b { font-weight: 700; }
 .partage { display: inline-block; vertical-align: -4px; width: 20px; height: 20px; }
-.mot { background: var(--card); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); font-size: 17px; line-height: 1.5; margin-top: 18px; text-align: left; }
 .lien { margin-top: 10px; font-size: 15px; color: var(--blue); font-weight: 600; min-height: 44px; }
 
 /* pause « six seven » à 67 */
-#sixseven { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+.pause { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
   background: rgba(255, 244, 246, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); animation: entre .25s ease-out; }
-#sixseven[hidden] { display: none; }
+.pause[hidden] { display: none; }
 .ss-txt, .ss-mains { display: flex; gap: 34px; }
 .ss-txt span { font-size: 150px; font-weight: 900; line-height: 1; letter-spacing: -4px;
   background: linear-gradient(135deg, var(--pink), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -95,6 +94,103 @@ h1 { font-size: 34px; font-weight: 800; letter-spacing: -.8px; line-height: 1.1;
 @keyframes balance { from { translate: 0 -26px; } to { translate: 0 26px; } }
 @keyframes balance2 { from { translate: 0 26px; } to { translate: 0 -26px; } }
 .ss-dit { font-size: 22px; font-weight: 800; margin-top: 14px; }
+
+/* pause 69 */
+.pause .av.grand { width: 150px; height: 150px; animation: dandine .5s ease-in-out infinite alternate; }
+@keyframes dandine { from { rotate: -8deg; } to { rotate: 8deg; } }
+.ss-dit.gros { font-size: 30px; letter-spacing: -.5px; line-height: 1.2; padding: 0 24px; }
+
+/* chasse au trésor */
+.num { font-size: 14px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #c70039; margin: 0 0 6px; }
+.go:disabled { background: #d1d1d6; color: #3c3c43; cursor: default; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 14px); z-index: 60; transform: translate(-50%, -160%); background: rgba(28, 28, 30, .95);
+  color: #fff; font-weight: 700; font-size: 16px; line-height: 1.35; padding: 14px 18px; border-radius: 18px; width: max-content; max-width: min(92vw, 420px); text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25); transition: transform .35s cubic-bezier(.32, .72, 0, 1); pointer-events: none; }
+.toast.vu { transform: translate(-50%, 0); }
+
+/* carte */
+.iles { list-style: none; padding: 0; margin: 6px 0 20px; width: 100%; text-align: left; }
+.iles li { display: flex; align-items: center; gap: 14px; padding: 7px 0; font-size: 17px; font-weight: 600; color: var(--label2); position: relative; }
+.iles li:not(:last-child)::after { content: ''; position: absolute; left: 22px; top: 55px; bottom: -7px; border-left: 3px dashed #ffb3c3; }
+.rond { width: 48px; height: 48px; border-radius: 50%; background: var(--card); box-shadow: var(--shadow); display: grid; place-items: center; font-size: 24px; flex: none; }
+.iles .fait { color: var(--label); }
+.iles .fait .rond { background: var(--green); color: #fff; font-weight: 800; font-size: 22px; }
+.iles .ici { color: var(--label); font-weight: 800; }
+.iles .ici .rond { background: linear-gradient(135deg, var(--pink), var(--orange)); animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.12); } }
+
+/* 1. conditions générales */
+.cgu { width: 100%; max-height: 46dvh; overflow-y: auto; background: var(--card); border-radius: 18px; padding: 16px 18px; text-align: left; font-size: 15px; line-height: 1.5;
+  box-shadow: var(--shadow); margin: 0 0 14px; overscroll-behavior: contain; }
+.cgu p { margin: 0 0 12px; }
+.cgu .petit { font-size: 11px; color: var(--label2); margin: 0; }
+
+/* 2. captcha */
+.capt { width: 100%; max-width: 380px; background: #fff; border: 1px solid #d5d5d5; border-radius: 6px; box-shadow: var(--shadow); padding: 8px; text-align: left; }
+.capt-tete { background: #1a73e8; color: #fff; padding: 16px; font-size: 16px; line-height: 1.35; }
+.capt-tete b { display: block; font-size: 24px; }
+.grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 4px 0; }
+.case { position: relative; aspect-ratio: 1; overflow: hidden; padding: 0; background: linear-gradient(160deg, #ffe3ea, #ffc2d1); transition: transform .12s; }
+.case img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; }
+.case.miroir img { transform: scaleX(-1); }
+.case[aria-pressed="true"] { transform: scale(.84); }
+.case[aria-pressed="true"]::after { content: '✓'; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #1a73e8; color: #fff;
+  font-weight: 800; font-size: 15px; display: grid; place-items: center; }
+.capt-pied { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 2px 2px; border-top: 1px solid #e0e0e0; min-height: 58px; }
+#capt-msg { font-size: 14px; color: #c5221f; font-weight: 600; line-height: 1.3; }
+.verif { background: #1a73e8; color: #fff; font-weight: 700; padding: 0 20px; min-height: 46px; border-radius: 4px; font-size: 15px; flex: none; }
+
+/* 3. bouton qui fuit */
+.go.fuyant { display: inline-block; width: auto; padding: 14px 30px; margin-top: 36px; }
+.go.fuyant.libre { position: fixed; z-index: 30; margin: 0; transition: left .2s cubic-bezier(.32, .72, 0, 1), top .2s cubic-bezier(.32, .72, 0, 1); }
+.go.fuyant.fatigue { rotate: -6deg; }
+
+/* 4. mot de passe */
+.mdp-form { width: 100%; }
+.champ { width: 100%; min-height: 56px; border-radius: 16px; border: 2px solid #c7c7cc; background: var(--card); padding: 0 16px; font: inherit; font-size: 18px; color: var(--label); }
+.champ:focus { outline: none; border-color: #0062cc; }
+.regles { list-style: none; padding: 0; margin: 12px 0 16px; display: grid; gap: 8px; text-align: left; }
+.regles li { background: var(--card); border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.35; box-shadow: var(--shadow); border-left: 5px solid #ff3b30; }
+.regles li.ok { border-left-color: var(--green); }
+.regles li.neuf { animation: pop .35s cubic-bezier(.34, 1.56, .64, 1); }
+
+/* 5. sudoku */
+.sudo { display: grid; grid-template-columns: repeat(9, 1fr); width: 100%; max-width: 420px; background: var(--card); border: 3px solid var(--label); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+.cel { aspect-ratio: 1; display: grid; place-items: center; padding: 0; border-right: 1px solid #d1d1d6; border-bottom: 1px solid #d1d1d6; font-size: clamp(18px, 5.4vw, 26px); font-weight: 600; color: #0062cc; }
+.cel:nth-child(9n) { border-right: 0; }
+.cel:nth-child(n+73) { border-bottom: 0; }
+.cel.br { border-right: 2px solid var(--label); }
+.cel.bb { border-bottom: 2px solid var(--label); }
+.cel.donne { color: var(--label); font-weight: 800; }
+.cel.zone { background: #fff0f3; }
+.cel.meme { background: #ffd1dc; }
+.cel.sel { background: #ffb0c4; }
+.cel.faux { color: #d70015; background: #ffe0e0; }
+.notes { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; height: 100%; font-size: clamp(8px, 2.2vw, 11px); font-weight: 600; color: var(--label2); line-height: 1; }
+.notes span { display: grid; place-items: center; }
+.pave { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; width: 100%; max-width: 420px; margin-top: 12px; }
+.pave button { min-height: 52px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); font-size: 24px; font-weight: 700; color: #0062cc; }
+.pave .crayon { grid-column: 1 / -1; font-size: 17px; min-height: 46px; }
+.pave .crayon[aria-pressed="true"] { background: #0062cc; color: #fff; }
+
+/* 6. cadenas */
+.cad { font-size: 86px; line-height: 1; margin: 4px 0 16px; }
+.cad.ouvert { animation: pop .4s cubic-bezier(.34, 1.56, .64, 1); }
+.roues { display: flex; gap: 10px; justify-content: center; }
+.roue { display: flex; flex-direction: column; align-items: center; width: 68px; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; }
+.roue button { width: 100%; min-height: 50px; font-size: 18px; color: #0062cc; }
+.roue output { font-size: 44px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.indice { min-height: 48px; font-size: 17px; font-weight: 600; margin: 4px 0 0; }
+
+/* trésor : coffre à garder appuyé */
+.coffre { position: relative; width: 230px; height: 230px; display: grid; place-items: center; margin: 6px 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.coffre .anneau { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.coffre-svg { width: 140px; overflow: visible; filter: drop-shadow(0 10px 14px rgba(90, 45, 12, .3)); }
+.coffre.pousse .coffre-svg { animation: secoue .1s linear infinite; }
+@keyframes secoue { 25% { transform: translate(-3px, 1px) rotate(-2deg); } 75% { transform: translate(3px, -1px) rotate(2deg); } }
+#couv-coffre { transform-box: fill-box; transform-origin: 0 100%; transition: transform .6s cubic-bezier(.34, 1.56, .64, 1); }
+.coffre.ouvert #couv-coffre { transform: translate(-4px, -18px) rotate(-28deg); }
 
 /* cœurs */
 .love { position: fixed; z-index: 50; pointer-events: none; line-height: 1; transform: translate(-50%, -50%) scale(.3); opacity: 0; animation: envol var(--t, 1.3s) cubic-bezier(.2, .7, .3, 1) forwards; }
@@ -173,10 +269,107 @@ h1 { font-size: 34px; font-weight: 800; letter-spacing: -.8px; line-height: 1.1;
     <span class="bulle">Mais non je rigole 😂<br>(Quoique… je peux le commander si tu veux.)</span></div>
   <h1 style="margin-top:22px">Regarde au fond du carton 📦</h1>
   <p class="sous">Il reste un petit truc…</p>
-  <button class="go rose" data-vers="e4">Fouiller le carton 🔍</button>
+  <button class="go rose" data-vers="carte">Fouiller le carton 🔍</button>
 </section>
 
-<!-- 4. le vrai cadeau -->
+<!-- 4. la chasse au trésor -->
+<section class="ecran" id="carte">
+  <div class="maxime"><span class="av"><img id="face2" src="img/langue.webp" alt="Maxime"></span><span class="bulle" id="bulle2" aria-live="polite"></span></div>
+  <h1>La carte au trésor 🗺️</h1>
+  <p class="sous">6 épreuves et un trésor entre toi et ton vrai cadeau</p>
+  <ol class="iles" id="iles"></ol>
+  <button class="go rose" id="lancer"></button>
+</section>
+
+<section class="ecran" id="cgu">
+  <p class="num">Épreuve 1 sur 6</p>
+  <h1>Conditions générales du cadeau 📜</h1>
+  <p class="sous">Lis tout jusqu'en bas. Oui, tout.</p>
+  <div class="cgu" id="cgu-texte" tabindex="0" aria-label="Conditions générales du cadeau">
+    <p><b>Article 1.</b> Le présent cadeau est offert par Maxime, ci-après dénommé « le plus beau ».</p>
+    <p><b>Article 2.</b> La bénéficiaire, ci-après dénommée « Anaïs », reconnaît avoir tapé 100 fois sur un carton pour arriver ici.</p>
+    <p><b>Article 3.</b> La bénéficiaire s'engage à apprendre au moins un mot de malais par jour. Même le dimanche.</p>
+    <p><b>Article 4.</b> Toute tortue croisée à Penang doit être prise en photo et envoyée au plus beau sous 24 heures.</p>
+    <p><b>Article 5.</b> Il est interdit de tomber amoureuse d'un marin malaisien. Même s'il a un très gros bateau.</p>
+    <p><b>Article 6.</b> En cas de mal de mer, la bénéficiaire pense très fort au plus beau. Ça ne soigne rien, mais c'est gentil.</p>
+    <p><b>Article 7.</b> La bénéficiaire reconnaît que le t-shirt était une excellente idée.</p>
+    <p><b>Article 8.</b> Le cadeau n'est ni repris, ni échangé, ni remboursé. De toute façon, il était gratuit.</p>
+    <p><b>Article 9.</b> Le plus beau se réserve le droit d'ajouter des articles quand il veut, sans prévenir.</p>
+    <p><b>Article 10.</b> Toute réclamation doit être envoyée par pigeon voyageur. Délai de réponse : 3 à 5 ans.</p>
+    <p><b>Article 11.</b> Personne ne lit jamais jusqu'ici. Si tu lis vraiment, envoie-moi « 🐢 » par message.</p>
+    <p><b>Article 12.</b> Fin du contrat. Tu as tout lu… ou tu as scrollé comme une sauvage. Je saurai.</p>
+    <p class="petit">En acceptant, tu acceptes aussi d'accepter.</p>
+  </div>
+  <button class="go" id="accepte" disabled>Lis jusqu'en bas 👇</button>
+</section>
+
+<section class="ecran" id="captcha">
+  <p class="num">Épreuve 2 sur 6</p>
+  <h1>Prouve que tu n'es pas un robot 🤖</h1>
+  <div class="capt">
+    <div class="capt-tete">Sélectionne toutes les images où <b>Maxime est beau</b></div>
+    <div class="grille" id="grille"></div>
+    <div class="capt-pied"><span id="capt-msg" aria-live="polite"></span><button class="verif" id="verifier">Vérifier</button></div>
+  </div>
+</section>
+
+<section class="ecran" id="fuite">
+  <p class="num">Épreuve 3 sur 6</p>
+  <h1>Attrape le bouton 🏃</h1>
+  <div class="maxime"><span class="av"><img src="img/presque.webp" alt="Maxime"></span><span class="bulle" id="fuite-dit" aria-live="polite">Facile : il suffit de toucher « Continuer ».</span></div>
+  <button class="go fuyant" id="fuyant">Continuer ➜</button>
+</section>
+
+<section class="ecran" id="mdp">
+  <p class="num">Épreuve 4 sur 6</p>
+  <h1>Crée un mot de passe 🔑</h1>
+  <p class="sous">Pour protéger ton cadeau. Sécurité maximale.</p>
+  <form class="mdp-form" id="mdp-form">
+    <input class="champ" id="mdp-champ" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Ton mot de passe" aria-label="Mot de passe" aria-describedby="regles">
+    <ul class="regles" id="regles" aria-live="polite"></ul>
+    <button class="go" id="mdp-ok" disabled>Valider</button>
+  </form>
+</section>
+
+<section class="ecran" id="sudoku">
+  <p class="num">Épreuve 5 sur 6</p>
+  <h1>Le sudoku 🧠</h1>
+  <p class="sous">Niveau : difficile. Bon courage 😇</p>
+  <div class="sudo" id="sudo" aria-label="Grille de sudoku"></div>
+  <div class="pave" id="pave"></div>
+  <button class="lien" id="sudo-indice">Un indice (honte éternelle)</button>
+  <p class="astuce" id="sudo-dit" aria-live="polite">Touche une case, puis un chiffre.</p>
+</section>
+
+<section class="ecran" id="cadenas">
+  <p class="num">Épreuve 6 sur 6</p>
+  <h1>Le cadenas</h1>
+  <p class="sous">Trouve le code à 4 chiffres</p>
+  <div class="cad" id="cad" aria-hidden="true">🔒</div>
+  <div class="roues" id="roues"></div>
+  <button class="lien" id="indice">Un indice ?</button>
+  <p class="indice" id="indice-txt" aria-live="polite"></p>
+</section>
+
+<section class="ecran" id="coffre">
+  <p class="num">Dernière étape</p>
+  <h1>Le trésor 💎</h1>
+  <p class="sous">Le coffre est lourd : garde ton doigt appuyé dessus</p>
+  <button class="coffre" id="coffre-btn" aria-label="Garder appuyé pour ouvrir le coffre">
+    <svg class="anneau" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="100" fill="none" stroke="#ffd9e1" stroke-width="12"/><circle id="anneau" cx="110" cy="110" r="100" fill="none" stroke="#ff2d55" stroke-width="12" stroke-linecap="round" stroke-dasharray="628.32" stroke-dashoffset="628.32"/></svg>
+    <svg class="coffre-svg" viewBox="0 0 120 100" aria-hidden="true">
+      <g id="couv-coffre"><path d="M10 46V30Q10 8 60 8T110 30V46Z" fill="#a0522d"/><path d="M28 46V12M92 46V12" stroke="#ffc400" stroke-width="7"/><rect x="10" y="40" width="100" height="7" fill="#ffc400"/></g>
+      <rect x="10" y="46" width="100" height="48" rx="4" fill="#8b4513"/>
+      <path d="M28 46V94M92 46V94" stroke="#ffc400" stroke-width="7"/>
+      <rect x="10" y="46" width="100" height="7" fill="#e0a200"/>
+      <rect x="49" y="50" width="22" height="24" rx="4" fill="#ffd60a" stroke="#e0a200" stroke-width="2"/>
+      <circle cx="60" cy="59" r="3.2" fill="#5a2d0c"/><rect x="58.5" y="60" width="3" height="8" rx="1" fill="#5a2d0c"/>
+    </svg>
+  </button>
+  <p class="astuce" id="coffre-dit" aria-live="polite"></p>
+</section>
+
+<!-- 5. le vrai cadeau -->
 <section class="ecran" id="e4">
   <h1>Ton vrai cadeau 💖</h1>
   <p class="sous">Une appli rien que pour toi, pour apprendre le malais avant Penang… avec moi comme prof 🐢</p>
@@ -190,10 +383,11 @@ h1 { font-size: 34px; font-weight: 800; letter-spacing: -.8px; line-height: 1.1;
     <li>Ouvre-la une première fois <b>avec internet</b> : après, elle marche même en mer sans réseau 🌊</li>
     <li>Sur ta tablette aussi ? Touche <b>⇄</b> en haut à gauche de l'appli pour transférer ta progression.</li>
   </ol>
-  <div class="mot">Je suis tellement fier de toi pour ce stage. J'espère que cette petite appli te fera sourire entre deux leçons, et que tu penseras un peu à moi à chaque bonne réponse. Selamat belajar, sayang 💖<br><b>— Maxime</b></div>
 </section>
 
-<div id="sixseven" hidden role="status"><div class="ss-txt" aria-label="Six seven"><span>6</span><span>7</span></div><div class="ss-mains" aria-hidden="true"><span>🫴</span><span>🫴</span></div><div class="ss-dit">SIX… SEVEN 🤲</div></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="soixneuf" class="pause" hidden role="status"><span class="av grand"><img src="img/langue.webp" alt=""></span><div class="ss-dit gros">Aaah ouais… tu veux toi ? 😏</div></div>
+<div id="sixseven" class="pause" hidden role="status"><div class="ss-txt" aria-label="Six seven"><span>6</span><span>7</span></div><div class="ss-mains" aria-hidden="true"><span>🫴</span><span>🫴</span></div><div class="ss-dit">SIX… SEVEN 🤲</div></div>
 
 <script>
 const $ = (s) => document.querySelector(s);
@@ -213,12 +407,15 @@ const BLAGUES = [
   [50, 'fier', 'LA MOITIÉ ! Je suis fier de toi 🥹'],
   [60, 'langue', 'Tu tapes plus vite que tu réponds à mes messages 👀'],
   [67, 'langue', 'SIX… SEVEN 🤲'],
+  [69, 'langue', 'Aaah ouais… tu veux toi ? 😏'],
   [70, 'presque', 'Le papier cadeau commence à craquer…'],
   [80, 'bravo', 'J\'entends quelque chose bouger dedans 😳'],
   [90, 'fier', 'PLUS QUE 10 !!!'],
   [95, 'bravo', '5…'], [96, 'bravo', '4…'], [97, 'bravo', '3…'], [98, 'bravo', '2…'], [99, 'bravo', '1…'],
 ];
 
+// ?reset dans l'adresse : tout recommencer (pour tester)
+if (location.search.includes('reset')) { try { ['cadeau-n', 'cadeau-chasse', 'cadeau-sudoku'].forEach((k) => localStorage.removeItem(k)); } catch {} history.replaceState(null, '', location.pathname); }
 let n = 0, pause = false;
 try { n = Math.min(TOTAL - 1, Math.max(0, parseInt(localStorage.getItem('cadeau-n'), 10) || 0)); } catch { /* pas de stockage */ }
 const boite = $('#boite');
@@ -276,15 +473,16 @@ boite.addEventListener('click', (e) => {
   const b = BLAGUES.find(([k]) => k === n);
   if (b) dire(b[1], b[2]);
   afficher();
-  if (n === 67) sixSeven();
+  if (n === 67) pauser('sixseven', [523, 392, 523, 392, 523, 392]);
+  if (n === 69) pauser('soixneuf', [700, 1050]);
   if (n === TOTAL) ouvrir();
 });
 
-// le mème : pause, « 6 7 » qui se balancent, puis on reprend
-function sixSeven() {
+// pauses « mèmes » à 67 et 69 : les tapes sont bloquées 3 secondes, puis on reprend
+function pauser(id, notes) {
   pause = true;
-  const o = $('#sixseven'); o.hidden = false;
-  for (let i = 0; i < 6; i++) setTimeout(() => bip(i % 2 ? 392 : 523, 0.12), i * 500);
+  const o = $('#' + id); o.hidden = false;
+  notes.forEach((f, i) => setTimeout(() => bip(f, 0.12), i * 500));
   setTimeout(() => { o.hidden = true; pause = false; }, 3000);
 }
 
@@ -299,7 +497,10 @@ function ouvrir() {
 function aller(id) {
   document.querySelectorAll('.ecran').forEach((s) => s.classList.toggle('actif', s.id === id));
   window.scrollTo(0, 0);
-  if (id === 'e4') { pluie(70); try { localStorage.setItem('cadeau-n', TOTAL); } catch {} }
+  if (id === 'carte') carte();
+  if (id === 'cgu') requestAnimationFrame(verifCgu);
+  if (id === 'sudoku') sudoRendu();
+  if (id === 'e4') { pluie(70); chasse = EPREUVES.length; garder(); }
 }
 document.querySelectorAll('[data-vers]').forEach((b) => b.addEventListener('click', () => aller(b.dataset.vers)));
 $('#copier').addEventListener('click', async () => {
@@ -307,8 +508,271 @@ $('#copier').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(url); $('#copier').textContent = 'Lien copié ✓'; }
   catch { $('#copier').textContent = url; }
 });
-// déjà ouvert avant : on retombe directement sur le vrai cadeau
-try { if (localStorage.getItem('cadeau-n') == TOTAL) aller('e4'); } catch {}
+// ---------- chasse au trésor ----------
+const EPREUVES = [
+  ['cgu', '📜', 'Les conditions générales'],
+  ['captcha', '🤖', 'Le test anti-robot'],
+  ['fuite', '🏃', 'Le bouton qui fuit'],
+  ['mdp', '🔑', 'Le mot de passe'],
+  ['sudoku', '🧠', 'Le sudoku'],
+  ['cadenas', '🔒', 'Le cadenas'],
+  ['coffre', '💎', 'Le trésor'],
+];
+const CARTE_DIT = [
+  ['langue', 'Tu croyais que c\'était fini ? 😈'],
+  ['prof', 'Une de faite. Plus que 5 😌'],
+  ['presque', 'Pas mal… mais ça va se corser 😏'],
+  ['fier', 'T\'es chaude là 🔥 Plus que 3.'],
+  ['bof', 'La prochaine va faire mal 🧠'],
+  ['presque', 'Dernière épreuve. Je commence à avoir peur 😳'],
+  ['bravo', 'Le trésor est là. Il est lourd 💪'],
+];
+let chasse = 0, reussite = false;
+const garder = () => { try { localStorage.setItem('cadeau-chasse', chasse); } catch {} };
+function carte() {
+  garder();
+  $('#iles').innerHTML = EPREUVES.map(([, e, nom], i) =>
+    `<li class="${i < chasse ? 'fait' : i === chasse ? 'ici' : ''}"><span class="rond" aria-hidden="true">${i < chasse ? '✓' : e}</span><span>${nom}${i < chasse ? '<span class="sr"> (réussie)</span>' : ''}</span></li>`).join('');
+  const [photo, texte] = CARTE_DIT[chasse];
+  $('#face2').src = `img/${photo}.webp`;
+  $('#bulle2').textContent = texte;
+  const [id, e, nom] = EPREUVES[chasse];
+  $('#lancer').textContent = `${e} ${nom} ➜`;
+  $('#lancer').onclick = () => aller(id);
+}
+function toast(t) {
+  const el = $('#toast'); el.textContent = t; el.classList.add('vu');
+  clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('vu'), 2300);
+}
+function reussi(msg) {
+  if (reussite) return;
+  reussite = true;
+  document.activeElement?.blur();
+  toast(msg); pluie(25);
+  [523, 659, 784].forEach((f, i) => setTimeout(() => bip(f, 0.15), i * 100));
+  chasse = Math.min(EPREUVES.length, chasse + 1); garder();
+  setTimeout(() => { reussite = false; aller(chasse >= EPREUVES.length ? 'e4' : 'carte'); }, 2000);
+}
+
+// 1. conditions générales : le bouton ne s'active qu'en bas du texte
+const cguTxt = $('#cgu-texte'), accepte = $('#accepte');
+function verifCgu() {
+  if (accepte.disabled && cguTxt.scrollTop + cguTxt.clientHeight >= cguTxt.scrollHeight - 12) {
+    accepte.disabled = false; accepte.textContent = 'J\'accepte ✍️';
+  }
+}
+cguTxt.addEventListener('scroll', verifCgu, { passive: true });
+accepte.addEventListener('click', () => reussi('Contrat signé ✍️ Pas de retour possible 😌'));
+
+// 2. captcha : il faut toutes les cocher
+const CAPT = ['bravo', 'prof', 'fier', 'langue', 'presque', 'bof', 'fier', 'bravo', 'langue'];
+$('#grille').innerHTML = CAPT.map((f, i) => `<button class="case${i > 5 ? ' miroir' : ''}" aria-pressed="false" aria-label="Photo ${i + 1}"><img src="img/${f}.webp" alt=""></button>`).join('');
+$('#grille').addEventListener('click', (e) => {
+  const c = e.target.closest('.case');
+  if (!c) return;
+  c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true');
+  $('#capt-msg').textContent = '';
+});
+$('#verifier').addEventListener('click', () => {
+  const k = document.querySelectorAll('.case[aria-pressed="false"]').length;
+  if (!k) return reussi('Vérifié ✅ Humaine, et avec très bon goût.');
+  $('#capt-msg').textContent = k === CAPT.length ? 'Aucune ?! Je suis vexé 💔' : `Tu en as oublié ${k}. Il est beau sur TOUTES 😤`;
+  bip(180, 0.25);
+});
+
+// 3. le bouton qui fuit (6 fois, puis il est fatigué)
+const FUITE = ['Raté 😜', 'Trop lente !', 'Je suis un bouton de compétition 🏅', 'Tu m\'auras pas 😝', 'Presque… non.', 'Ok j\'ai un peu mal aux jambes 🥵', 'Bon… je suis fatigué. Vas-y 😮‍💨'];
+const fuyant = $('#fuyant');
+let fuites = 0, fuiteA = 0;
+function fuir() {
+  fuites++; fuiteA = performance.now();
+  const b = $('#fuite-dit'); b.textContent = FUITE[fuites - 1];
+  b.classList.remove('change'); void b.offsetWidth; b.classList.add('change');
+  bip(900 - fuites * 60, 0.06);
+  if (fuites >= FUITE.length) { fuyant.classList.add('fatigue'); return; }
+  const r = fuyant.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  let best = [r.left, r.top], loin = -1;
+  for (let k = 0; k < 8; k++) {
+    const x = 12 + Math.random() * Math.max(0, innerWidth - r.width - 24);
+    const y = 100 + Math.random() * Math.max(0, innerHeight - r.height - 140);
+    const d = Math.hypot(x + r.width / 2 - cx, y + r.height / 2 - cy);
+    if (d > loin) { loin = d; best = [x, y]; }
+  }
+  if (!fuyant.classList.contains('libre')) {
+    fuyant.style.left = r.left + 'px'; fuyant.style.top = r.top + 'px';
+    fuyant.classList.add('libre'); void fuyant.offsetWidth;
+  }
+  fuyant.style.left = best[0] + 'px'; fuyant.style.top = best[1] + 'px';
+}
+// il part dès que le doigt touche, avant le « clic »
+fuyant.addEventListener('pointerdown', (e) => { if (fuites < FUITE.length) { e.preventDefault(); fuir(); } });
+fuyant.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && fuites < FUITE.length) fuir(); });
+fuyant.addEventListener('click', () => {
+  if (performance.now() - fuiteA < 500) return;
+  if (fuites < FUITE.length) return fuir();
+  reussi('Attrapé 🎯 Il était fatigué, mais ça compte.');
+});
+
+// 4. mot de passe aux règles de plus en plus pénibles
+const sans = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘`]/g, '\'').toLowerCase();
+const REGLES = [
+  ['Au moins 8 caractères.', (v) => [...v].length >= 8],
+  ['Doit contenir « Maxime ».', (v) => sans(v).includes('maxime')],
+  ['Doit contenir une tortue 🐢', (v) => v.includes('🐢') || sans(v).includes('tortue')],
+  ['Doit dire que Maxime est beau.', (v) => sans(v).includes('beau')],
+  ['Doit contenir « je t\'aime ». C\'est la loi.', (v) => /je ?t'? ?aime|jtm/.test(sans(v))],
+  ['Au moins 30 caractères. Fais un effort.', (v) => [...v].length >= 30],
+];
+const champ = $('#mdp-champ');
+let vues = 0;
+function regles() {
+  const v = champ.value, li = [];
+  let tout = !!v;
+  if (v) for (const [i, [txt, ok]] of REGLES.entries()) {
+    const bon = ok(v);
+    li.push(`<li class="${bon ? 'ok' : ''}${i >= vues ? ' neuf' : ''}">${bon ? '✅' : '❌'} <b>Règle ${i + 1}.</b> ${txt}</li>`);
+    if (!bon) { tout = false; break; }
+  }
+  vues = Math.max(vues, li.length);
+  $('#regles').innerHTML = li.reverse().join('');
+  $('#mdp-ok').disabled = !tout;
+}
+champ.addEventListener('input', regles);
+$('#mdp-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!$('#mdp-ok').disabled) reussi('Mot de passe enregistré ✅ … par contre je l\'ai déjà oublié 🤷');
+});
+
+// 5. sudoku difficile (24 chiffres donnés, solution unique, sans deviner)
+const PUZ = '000009030050000000180000640300000906000340280020005000000030400690000000800720500';
+const SOL = '276489135459163728183257649341872956965341287728695314517938462692514873834726591';
+const HONTE = ['Déjà ? 🤨', 'Je note.', 'Je vais le dire à tout le monde.', 'Là, c\'est de la triche.', 'Tu veux que je le fasse à ta place aussi ?', 'Honte éternelle. Je t\'avais prévenue.'];
+const ligne = (i) => (i / 9) | 0, colonne = (i) => i % 9, bloc = (i) => ((ligne(i) / 3) | 0) * 3 + ((colonne(i) / 3) | 0);
+const voisins = (a, b) => a !== b && (ligne(a) === ligne(b) || colonne(a) === colonne(b) || bloc(a) === bloc(b));
+let grille, notes, honte = 0, sel = -1, crayon = false, gagne = false;
+{
+  let sv = null;
+  try { sv = JSON.parse(localStorage.getItem('cadeau-sudoku')); } catch {}
+  grille = Array.isArray(sv?.g) && sv.g.length === 81 ? sv.g.map((x) => (x | 0) % 10) : [...PUZ].map(Number);
+  notes = Array.isArray(sv?.n) && sv.n.length === 81 ? sv.n.map((x) => x | 0) : Array(81).fill(0);
+  honte = sv?.h | 0;
+  for (let i = 0; i < 81; i++) if (PUZ[i] !== '0') grille[i] = +PUZ[i];
+}
+$('#sudo').innerHTML = Array.from({ length: 81 }, (_, i) => `<button class="cel" data-i="${i}"></button>`).join('');
+$('#pave').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<button data-d="${d}">${d}</button>`).join('')
+  + '<button data-d="0" aria-label="Effacer">⌫</button><button class="crayon" id="crayon" aria-pressed="false">✏️ Notes : non</button>';
+const sudoSave = () => { try { localStorage.setItem('cadeau-sudoku', JSON.stringify({ g: grille, n: notes, h: honte })); } catch {} };
+function sudoRendu() {
+  const cels = $('#sudo').children;
+  for (let i = 0; i < 81; i++) {
+    const c = cels[i], v = grille[i];
+    const faux = v && grille.some((w, j) => w === v && voisins(i, j));
+    c.className = 'cel' + (colonne(i) % 3 === 2 && colonne(i) < 8 ? ' br' : '') + (ligne(i) % 3 === 2 && ligne(i) < 8 ? ' bb' : '')
+      + (PUZ[i] !== '0' ? ' donne' : '') + (i === sel ? ' sel' : sel >= 0 && voisins(i, sel) ? ' zone' : '')
+      + (sel >= 0 && v && i !== sel && v === grille[sel] ? ' meme' : '') + (faux ? ' faux' : '');
+    c.innerHTML = v || (notes[i] ? `<span class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<span>${notes[i] >> d & 1 ? d : ''}</span>`).join('')}</span>` : '');
+    c.setAttribute('aria-label', `Ligne ${ligne(i) + 1}, colonne ${colonne(i) + 1} : ${v || 'vide'}`);
+  }
+}
+function finiSudo() {
+  if (gagne || grille.join('') !== SOL) return;
+  gagne = true;
+  try { localStorage.removeItem('cadeau-sudoku'); } catch {}
+  reussi('Sudoku terminé 🧠 Tu es officiellement plus intelligente que moi.');
+}
+function saisir(d) {
+  if (sel < 0 || PUZ[sel] !== '0' || gagne) return;
+  if (!d) { grille[sel] = 0; notes[sel] = 0; }
+  else if (crayon) { if (!grille[sel]) notes[sel] ^= 1 << d; }
+  else {
+    grille[sel] = grille[sel] === d ? 0 : d; notes[sel] = 0;
+    if (grille[sel]) for (let j = 0; j < 81; j++) if (voisins(sel, j)) notes[j] &= ~(1 << d);
+  }
+  sudoSave(); sudoRendu(); finiSudo();
+}
+$('#sudo').addEventListener('click', (e) => { const c = e.target.closest('.cel'); if (c) { sel = +c.dataset.i; sudoRendu(); } });
+$('#pave').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.id === 'crayon') { crayon = !crayon; b.setAttribute('aria-pressed', crayon); b.textContent = `✏️ Notes : ${crayon ? 'oui' : 'non'}`; return; }
+  saisir(+b.dataset.d);
+});
+document.addEventListener('keydown', (e) => {
+  if (!$('#sudoku').classList.contains('actif')) return;
+  if (/^[1-9]$/.test(e.key)) saisir(+e.key);
+  else if (e.key === 'Backspace' || e.key === 'Delete') saisir(0);
+});
+$('#sudo-indice').addEventListener('click', () => {
+  if (gagne) return;
+  const aFaire = [...Array(81).keys()].filter((i) => grille[i] !== +SOL[i]);
+  if (!aFaire.length) return;
+  const i = aFaire.includes(sel) ? sel : pick(aFaire);
+  grille[i] = +SOL[i]; notes[i] = 0; sel = i; honte++;
+  $('#sudo-dit').textContent = `${HONTE[Math.min(honte, HONTE.length) - 1]} (indices : ${honte})`;
+  sudoSave(); sudoRendu(); finiSudo();
+});
+
+// 6. cadenas : la date du départ
+const CODE = '1503', chiffres = [0, 0, 0, 0];
+const INDICES = ['C\'est un nombre 🤓', 'Il a 4 chiffres. Ah, tu le savais déjà ?', 'C\'est le jour où tu m\'abandonnes pour la Malaisie 🥲', 'Le jour, puis le mois. Le 15 mars. Allez quoi.'];
+let cadOuvert = false, ind = 0;
+$('#roues').innerHTML = chiffres.map((_, i) => `<div class="roue"><button data-i="${i}" data-d="1" aria-label="Chiffre ${i + 1} : plus">▲</button><output id="r${i}">0</output><button data-i="${i}" data-d="-1" aria-label="Chiffre ${i + 1} : moins">▼</button></div>`).join('');
+$('#roues').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b || cadOuvert) return;
+  const i = +b.dataset.i;
+  chiffres[i] = (chiffres[i] + +b.dataset.d + 10) % 10;
+  $('#r' + i).textContent = chiffres[i]; bip(500 + i * 90, 0.04);
+  if (chiffres.join('') === CODE) {
+    cadOuvert = true; $('#cad').textContent = '🔓'; $('#cad').classList.add('ouvert');
+    reussi('Déverrouillé 🔓 Tu te souviens de la date, c\'est déjà ça.');
+  }
+});
+$('#indice').addEventListener('click', () => {
+  $('#indice-txt').textContent = INDICES[Math.min(ind++, INDICES.length - 1)];
+  $('#indice').textContent = 'Un autre indice ?';
+});
+
+// trésor : garder le doigt appuyé 4 secondes
+const DUREE = 4000, TOUR = 628.32, cBtn = $('#coffre-btn'), anneau = $('#anneau');
+let debut = 0, raf = 0, coffreOuvert = false;
+function pousser(e) {
+  if (coffreOuvert || debut) return;
+  e.preventDefault();
+  debut = performance.now(); cBtn.classList.add('pousse'); tick();
+}
+function tick() {
+  const p = Math.min(1, (performance.now() - debut) / DUREE);
+  anneau.style.strokeDashoffset = TOUR * (1 - p);
+  $('#coffre-dit').textContent = p < 0.33 ? 'Pousse !! 💪' : p < 0.66 ? 'Il bouge…' : 'ENCORE !!!';
+  if (p < 1) { raf = requestAnimationFrame(tick); return; }
+  coffreOuvert = true; debut = 0; cBtn.classList.remove('pousse'); cBtn.classList.add('ouvert');
+  $('#coffre-dit').textContent = '';
+  const r = cBtn.getBoundingClientRect();
+  coeurs(r.left + r.width / 2, r.top + r.height / 2, 30, { spread: 200, size: 30, rise: 320, t: 1.8 });
+  reussi('Le coffre est ouvert !!! 🎉');
+}
+function lacher() {
+  if (!debut || coffreOuvert) return;
+  cancelAnimationFrame(raf); debut = 0;
+  cBtn.classList.remove('pousse'); anneau.style.strokeDashoffset = TOUR;
+  $('#coffre-dit').textContent = pick(['T\'as lâché 😤 Recommence.', 'Il est retombé 🙃 Recommence.', 'Faut tenir jusqu\'au bout. Comme avec moi 😌']);
+}
+cBtn.addEventListener('pointerdown', pousser);
+['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => cBtn.addEventListener(t, lacher));
+cBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+cBtn.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) pousser(e); });
+cBtn.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') lacher(); });
+
+// reprise : elle retombe là où elle en était
+try {
+  const c = localStorage.getItem('cadeau-chasse');
+  if (c !== null) {
+    chasse = Math.min(EPREUVES.length, Math.max(0, parseInt(c, 10) || 0));
+    aller(chasse >= EPREUVES.length ? 'e4' : 'carte');
+  } else if (localStorage.getItem('cadeau-n') == TOTAL) aller('carte');
+} catch {}
+
 </script>
 </body>
 </html>
