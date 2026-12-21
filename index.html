@@ -81,6 +81,21 @@ h1 { font-size: 34px; font-weight: 800; letter-spacing: -.8px; line-height: 1.1;
 .mot { background: var(--card); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); font-size: 17px; line-height: 1.5; margin-top: 18px; text-align: left; }
 .lien { margin-top: 10px; font-size: 15px; color: var(--blue); font-weight: 600; min-height: 44px; }
 
+/* pause « six seven » à 67 */
+#sixseven { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(255, 244, 246, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); animation: entre .25s ease-out; }
+#sixseven[hidden] { display: none; }
+.ss-txt, .ss-mains { display: flex; gap: 34px; }
+.ss-txt span { font-size: 150px; font-weight: 900; line-height: 1; letter-spacing: -4px;
+  background: linear-gradient(135deg, var(--pink), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ss-mains span { font-size: 84px; line-height: 1; }
+.ss-mains span:first-child { transform: scaleX(-1); }
+.ss-txt span, .ss-mains span { animation: balance .5s ease-in-out infinite alternate; }
+.ss-txt span:last-child, .ss-mains span:last-child { animation-name: balance2; }
+@keyframes balance { from { translate: 0 -26px; } to { translate: 0 26px; } }
+@keyframes balance2 { from { translate: 0 26px; } to { translate: 0 -26px; } }
+.ss-dit { font-size: 22px; font-weight: 800; margin-top: 14px; }
+
 /* cœurs */
 .love { position: fixed; z-index: 50; pointer-events: none; line-height: 1; transform: translate(-50%, -50%) scale(.3); opacity: 0; animation: envol var(--t, 1.3s) cubic-bezier(.2, .7, .3, 1) forwards; }
 @keyframes envol { 15% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } 70% { opacity: 1; }
@@ -178,6 +193,8 @@ h1 { font-size: 34px; font-weight: 800; letter-spacing: -.8px; line-height: 1.1;
   <div class="mot">Je suis tellement fier de toi pour ce stage. J'espère que cette petite appli te fera sourire entre deux leçons, et que tu penseras un peu à moi à chaque bonne réponse. Selamat belajar, sayang 💖<br><b>— Maxime</b></div>
 </section>
 
+<div id="sixseven" hidden role="status"><div class="ss-txt" aria-label="Six seven"><span>6</span><span>7</span></div><div class="ss-mains" aria-hidden="true"><span>🫴</span><span>🫴</span></div><div class="ss-dit">SIX… SEVEN 🤲</div></div>
+
 <script>
 const $ = (s) => document.querySelector(s);
 const pick = (a) => a[(Math.random() * a.length) | 0];
@@ -195,13 +212,14 @@ const BLAGUES = [
   [42, 'prof', '42. Le sens de la vie. Continue.'],
   [50, 'fier', 'LA MOITIÉ ! Je suis fier de toi 🥹'],
   [60, 'langue', 'Tu tapes plus vite que tu réponds à mes messages 👀'],
+  [67, 'langue', 'SIX… SEVEN 🤲'],
   [70, 'presque', 'Le papier cadeau commence à craquer…'],
   [80, 'bravo', 'J\'entends quelque chose bouger dedans 😳'],
   [90, 'fier', 'PLUS QUE 10 !!!'],
   [95, 'bravo', '5…'], [96, 'bravo', '4…'], [97, 'bravo', '3…'], [98, 'bravo', '2…'], [99, 'bravo', '1…'],
 ];
 
-let n = 0;
+let n = 0, pause = false;
 try { n = Math.min(TOTAL - 1, Math.max(0, parseInt(localStorage.getItem('cadeau-n'), 10) || 0)); } catch { /* pas de stockage */ }
 const boite = $('#boite');
 
@@ -247,7 +265,7 @@ afficher();
 if (n) { const b = BLAGUES.filter(([k]) => k <= n).pop(); if (b) dire(b[1], b[2]); }
 
 boite.addEventListener('click', (e) => {
-  if (n >= TOTAL) return;
+  if (n >= TOTAL || pause) return;
   n++;
   try { localStorage.setItem('cadeau-n', Math.min(n, TOTAL - 1)); } catch { /* pas grave */ }
   boite.classList.remove('tape'); void boite.offsetWidth; boite.classList.add('tape');
@@ -258,8 +276,17 @@ boite.addEventListener('click', (e) => {
   const b = BLAGUES.find(([k]) => k === n);
   if (b) dire(b[1], b[2]);
   afficher();
+  if (n === 67) sixSeven();
   if (n === TOTAL) ouvrir();
 });
+
+// le mème : pause, « 6 7 » qui se balancent, puis on reprend
+function sixSeven() {
+  pause = true;
+  const o = $('#sixseven'); o.hidden = false;
+  for (let i = 0; i < 6; i++) setTimeout(() => bip(i % 2 ? 392 : 523, 0.12), i * 500);
+  setTimeout(() => { o.hidden = true; pause = false; }, 3000);
+}
 
 function ouvrir() {
   boite.classList.add('ouvre');
