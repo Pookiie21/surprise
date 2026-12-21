@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Un cadeau pour toi 🎁</title>
+<meta name="description" content="Ouvre-le 🎁">
+<meta property="og:title" content="Un cadeau pour toi 🎁">
+<meta property="og:description" content="Ouvre-le 🎁">
+<meta property="og:image" content="https://pookiie21.github.io/surprise/img/og.png">
+<meta property="og:url" content="https://pookiie21.github.io/surprise/">
+<meta name="theme-color" content="#ff2d55">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>">
+<style>
+:root {
+  --pink: #ff2d55; --orange: #ff9f0a; --blue: #007aff; --green: #34c759; --label: #1c1c1e; --label2: rgba(60, 60, 67, .62);
+  --card: #fff; --bg: #fff4f6; --shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 8px 24px rgba(0, 0, 0, .08);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; }
+body { color: var(--label); background: radial-gradient(circle at 50% 0, #ffe3ea, var(--bg) 60%) fixed; overflow-x: hidden; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.ecran { min-height: 100dvh; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: calc(env(safe-area-inset-top) + 24px) 22px calc(env(safe-area-inset-bottom) + 28px); max-width: 560px; margin: 0 auto; }
+.ecran.actif { display: flex; animation: entre .5s cubic-bezier(.32, .72, 0, 1); }
+@keyframes entre { from { opacity: 0; transform: translateY(24px); } }
+h1 { font-size: 34px; font-weight: 800; letter-spacing: -.8px; line-height: 1.1; margin: 0 0 8px; }
+.sous { font-size: 18px; color: var(--label2); margin: 0 0 18px; }
+
+/* bulle de Maxime */
+.maxime { display: flex; align-items: center; gap: 12px; min-height: 76px; margin: 6px 0 4px; text-align: left; }
+.av { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; flex: none; background: linear-gradient(160deg, #ffe3ea, #ffc2d1); box-shadow: 0 0 0 3px #fff, var(--shadow); }
+.av img { width: 92%; margin: 12% auto 0; display: block; }
+.bulle { background: var(--card); border-radius: 20px 20px 20px 6px; padding: 12px 16px; box-shadow: var(--shadow); font-size: 17px; font-weight: 600; line-height: 1.35; }
+.bulle.change { animation: pop .35s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes pop { from { transform: scale(.8); opacity: 0; } }
+
+/* le cadeau */
+#boite { position: relative; width: min(78vw, 300px); aspect-ratio: 1; margin: 8px 0 6px; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  animation: tremble calc(2.6s - var(--n, 0) * 2s) ease-in-out infinite; }
+#boite svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 18px 24px rgba(200, 30, 70, .25)); }
+#boite.tape svg { animation: squash .16s ease-out; }
+@keyframes squash { 50% { transform: scale(1.08, .9) translateY(6%); } }
+@keyframes tremble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(calc(var(--n, 0) * -7deg)); } 75% { transform: rotate(calc(var(--n, 0) * 7deg)); } }
+#couvercle { transform-box: view-box; transform-origin: 120px 92px; transition: transform .2s; transform: translateY(calc(var(--n, 0) * -14px)) rotate(calc(var(--n, 0) * -6deg)); }
+#fissures { opacity: var(--n, 0); }
+#boite.ouvre { animation: none; }
+#boite.ouvre #couvercle { animation: vole .7s cubic-bezier(.3, .6, .4, 1) forwards; }
+@keyframes vole { to { transform: translate(60px, -420px) rotate(70deg); opacity: 0; } }
+#boite.ouvre #corps { animation: fond .6s .35s ease-in forwards; transform-box: view-box; transform-origin: center; }
+@keyframes fond { to { transform: scale(.6) translateY(80px); opacity: 0; } }
+.compteur { font-size: 44px; font-weight: 800; letter-spacing: -1px; font-variant-numeric: tabular-nums; min-height: 52px; }
+.compteur small { font-size: 20px; color: var(--label2); font-weight: 600; }
+.barre { width: min(78vw, 300px); height: 12px; border-radius: 99px; background: #ffd9e1; overflow: hidden; margin-top: 6px; }
+.barre i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--pink), var(--orange)); border-radius: 99px; transition: width .2s; }
+.astuce { font-size: 15px; color: var(--label2); margin-top: 14px; }
+
+/* faux t-shirt */
+.produit { background: var(--card); border-radius: 28px; box-shadow: var(--shadow); padding: 18px 18px 22px; width: min(88vw, 360px); position: relative; margin: 10px 0 18px; }
+.produit svg { width: 100%; display: block; }
+.produit .etiq { position: absolute; top: 14px; right: 14px; background: var(--pink); color: #fff; font-weight: 800; font-size: 13px; padding: 6px 10px; border-radius: 99px; transform: rotate(8deg); }
+.produit h3 { margin: 6px 0 2px; font-size: 21px; } .produit p { margin: 0; color: var(--label2); font-size: 15px; }
+.prix { font-size: 26px; font-weight: 800; margin-top: 8px; color: var(--label); }
+.go { display: block; width: 100%; min-height: 58px; border-radius: 18px; background: var(--blue); color: #fff; font-weight: 700; font-size: 18px; padding: 14px; text-decoration: none; text-align: center; line-height: 30px; transition: transform .1s; }
+.go:active { transform: scale(.98); }
+.go.rose { background: linear-gradient(135deg, var(--pink), var(--orange)); }
+.go.gris { background: #e5e5ea; color: var(--label); }
+.choix { display: grid; gap: 10px; width: 100%; }
+
+/* vrai cadeau */
+.tel { width: min(62vw, 250px); border-radius: 40px; padding: 10px; background: #1c1c1e; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .45); margin: 14px 0 22px; animation: monte .9s cubic-bezier(.32, .72, 0, 1); }
+.tel img { width: 100%; display: block; border-radius: 31px; }
+@keyframes monte { from { transform: translateY(80px) rotate(-6deg); opacity: 0; } }
+.etapes { list-style: none; padding: 0; margin: 22px 0 0; width: 100%; display: grid; gap: 10px; text-align: left; counter-reset: e; }
+.etapes li { background: var(--card); border-radius: 18px; padding: 14px 16px 14px 58px; box-shadow: var(--shadow); position: relative; font-size: 16px; line-height: 1.4; counter-increment: e; }
+.etapes li::before { content: counter(e); position: absolute; left: 14px; top: 13px; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--orange)); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.etapes b { font-weight: 700; }
+.partage { display: inline-block; vertical-align: -4px; width: 20px; height: 20px; }
+.mot { background: var(--card); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); font-size: 17px; line-height: 1.5; margin-top: 18px; text-align: left; }
+.lien { margin-top: 10px; font-size: 15px; color: var(--blue); font-weight: 600; min-height: 44px; }
+
+/* cœurs */
+.love { position: fixed; z-index: 50; pointer-events: none; line-height: 1; transform: translate(-50%, -50%) scale(.3); opacity: 0; animation: envol var(--t, 1.3s) cubic-bezier(.2, .7, .3, 1) forwards; }
+@keyframes envol { 15% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } 70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--r)) scale(.9); } }
+@media (min-width: 768px) { h1 { font-size: 44px; } .sous { font-size: 20px; } .bulle { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- 1. le cadeau à ouvrir -->
+<section class="ecran actif" id="e1">
+  <h1>Un cadeau pour Anaïs 🎁</h1>
+  <p class="sous">Tape sur le cadeau pour l'ouvrir</p>
+  <div class="maxime"><span class="av"><img id="face" src="img/prof.webp" alt="Maxime"></span><span class="bulle" id="bulle" aria-live="polite">Joyeux départ mon cœur ❤️ Ouvre-le !</span></div>
+  <button id="boite" aria-label="Taper sur le cadeau">
+    <svg viewBox="0 0 240 240" aria-hidden="true">
+      <defs>
+        <pattern id="pois" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#ff2d55"/><circle cx="6" cy="6" r="3" fill="#ff7a96"/><circle cx="17" cy="17" r="3" fill="#ff7a96"/></pattern>
+        <linearGradient id="ombre" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+        <linearGradient id="ruban" x1="0" x2="1"><stop offset="0" stop-color="#ffd60a"/><stop offset=".5" stop-color="#ffb800"/><stop offset="1" stop-color="#ffd60a"/></linearGradient>
+      </defs>
+      <g id="corps">
+        <rect x="32" y="104" width="176" height="122" rx="16" fill="url(#pois)"/>
+        <rect x="32" y="104" width="176" height="122" rx="16" fill="url(#ombre)"/>
+        <rect x="108" y="104" width="24" height="122" fill="url(#ruban)"/>
+        <g id="fissures" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="48,130 62,146 54,160 70,178"/><polyline points="188,126 176,142 186,156 172,170 180,190"/>
+          <polyline points="70,214 84,200 96,210"/><polyline points="150,120 160,134 150,146"/>
+        </g>
+      </g>
+      <g id="couvercle">
+        <rect x="22" y="78" width="196" height="38" rx="12" fill="url(#pois)"/>
+        <rect x="22" y="104" width="196" height="12" rx="6" fill="#000" opacity=".12"/>
+        <rect x="108" y="78" width="24" height="38" fill="url(#ruban)"/>
+        <path d="M120 80 C 92 40, 56 52, 70 74 C 78 86, 104 84, 120 80 Z" fill="#ffc400"/>
+        <path d="M120 80 C 148 40, 184 52, 170 74 C 162 86, 136 84, 120 80 Z" fill="#ffc400"/>
+        <path d="M120 80 C 96 54, 74 60, 82 72" stroke="#e0a200" stroke-width="3" fill="none"/>
+        <path d="M120 80 C 144 54, 166 60, 158 72" stroke="#e0a200" stroke-width="3" fill="none"/>
+        <circle cx="120" cy="80" r="11" fill="#ffb800"/>
+      </g>
+    </svg>
+  </button>
+  <div class="compteur" id="compteur" aria-live="off"></div>
+  <div class="barre" aria-hidden="true"><i id="barre"></i></div>
+  <p class="astuce" id="astuce">Psst : il faut taper plusieurs fois 👀</p>
+</section>
+
+<!-- 2. la fausse surprise -->
+<section class="ecran" id="e2">
+  <h1>SURPRISE !!! 🎉</h1>
+  <p class="sous">Un t-shirt avec ma tête dessus. Comme ça tu penses à moi tous les jours à Penang 😍</p>
+  <div class="produit">
+    <span class="etiq">ÉDITION LIMITÉE</span>
+    <svg viewBox="0 0 240 230" aria-label="Un t-shirt blanc avec la tête de Maxime imprimée dessus">
+      <defs><linearGradient id="tissu" x1="0" x2="1"><stop offset="0" stop-color="#f3f3f6"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#ececf1"/></linearGradient></defs>
+      <path d="M78 22 L100 12 Q120 30 140 12 L162 22 L214 58 L190 94 L168 80 L168 218 Q120 226 72 218 L72 80 L50 94 L26 58 Z" fill="url(#tissu)" stroke="#d8d8de" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M100 12 Q120 34 140 12" fill="none" stroke="#d0d0d8" stroke-width="5"/>
+      <image href="img/bravo.webp" x="80" y="58" width="80" height="101"/>
+      <text x="120" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="#ff2d55" font-family="-apple-system, system-ui, sans-serif">I ❤️ MAXIME</text>
+    </svg>
+    <h3>T-shirt « Ma tête »</h3>
+    <p>Taille unique · 100 % coton · 100 % Maxime</p>
+    <div class="prix">0,00 €</div>
+  </div>
+  <div class="choix">
+    <button class="go gris" data-vers="e3">Euh… merci ? 😐</button>
+    <button class="go" data-vers="e3">Attends… c'est tout ?!</button>
+  </div>
+</section>
+
+<!-- 3. la blague -->
+<section class="ecran" id="e3">
+  <div class="maxime"><span class="av" style="width:96px;height:96px"><img src="img/langue.webp" alt="Maxime"></span>
+    <span class="bulle">Mais non je rigole 😂<br>(Quoique… je peux le commander si tu veux.)</span></div>
+  <h1 style="margin-top:22px">Regarde au fond du carton 📦</h1>
+  <p class="sous">Il reste un petit truc…</p>
+  <button class="go rose" data-vers="e4">Fouiller le carton 🔍</button>
+</section>
+
+<!-- 4. le vrai cadeau -->
+<section class="ecran" id="e4">
+  <h1>Ton vrai cadeau 💖</h1>
+  <p class="sous">Une appli rien que pour toi, pour apprendre le malais avant Penang… avec moi comme prof 🐢</p>
+  <div class="tel"><img src="img/appli.webp" alt="Aperçu de l'appli Belajar Melayu"></div>
+  <a class="go rose" href="https://pookiie21.github.io/belajar-melayu/" id="ouvrir">Ouvrir mon appli 🇲🇾</a>
+  <button class="lien" id="copier">Copier le lien</button>
+  <ol class="etapes">
+    <li>Ouvre le lien dans <b>Safari</b>. Si tu es dans Messages ou Instagram, touche <b>⋯</b> puis « Ouvrir dans Safari ».</li>
+    <li>Touche le bouton <b>Partager</b> <svg class="partage" viewBox="0 0 24 24" aria-label="(carré avec une flèche vers le haut)"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="#007aff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" fill="none" stroke="#007aff" stroke-width="2" stroke-linecap="round"/></svg> en bas de l'écran.</li>
+    <li>Choisis <b>« Sur l'écran d'accueil »</b> puis <b>Ajouter</b>. Ma tête apparaît en icône 😎</li>
+    <li>Ouvre-la une première fois <b>avec internet</b> : après, elle marche même en mer sans réseau 🌊</li>
+    <li>Sur ta tablette aussi ? Touche <b>⇄</b> en haut à gauche de l'appli pour transférer ta progression.</li>
+  </ol>
+  <div class="mot">Je suis tellement fier de toi pour ce stage. J'espère que cette petite appli te fera sourire entre deux leçons, et que tu penseras un peu à moi à chaque bonne réponse. Selamat belajar, sayang 💖<br><b>— Maxime</b></div>
+</section>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const pick = (a) => a[(Math.random() * a.length) | 0];
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOTAL = 100;
+
+// blagues : [nombre de tapes, photo, texte]
+const BLAGUES = [
+  [1, 'presque', 'Ah, tu croyais que ça s\'ouvrait en un clic ? 😏'],
+  [5, 'prof', 'Plus fort !'],
+  [10, 'bof', 'Encore 90. Courage.'],
+  [18, 'prof', 'Ce cadeau est protégé par la loi malaisienne 🇲🇾'],
+  [27, 'presque', 'T\'es sûre que tu le veux vraiment ?'],
+  [35, 'bof', 'Ton doigt va avoir des abdos 💪'],
+  [42, 'prof', '42. Le sens de la vie. Continue.'],
+  [50, 'fier', 'LA MOITIÉ ! Je suis fier de toi 🥹'],
+  [60, 'langue', 'Tu tapes plus vite que tu réponds à mes messages 👀'],
+  [70, 'presque', 'Le papier cadeau commence à craquer…'],
+  [80, 'bravo', 'J\'entends quelque chose bouger dedans 😳'],
+  [90, 'fier', 'PLUS QUE 10 !!!'],
+  [95, 'bravo', '5…'], [96, 'bravo', '4…'], [97, 'bravo', '3…'], [98, 'bravo', '2…'], [99, 'bravo', '1…'],
+];
+
+let n = 0;
+try { n = Math.min(TOTAL - 1, Math.max(0, parseInt(localStorage.getItem('cadeau-n'), 10) || 0)); } catch { /* pas de stockage */ }
+const boite = $('#boite');
+
+function coeurs(x, y, k = 5, { spread = 70, size = 24, rise = 150, t = 1.3 } = {}) {
+  if (calme) return;
+  for (let i = 0; i < k; i++) {
+    const s = document.createElement('span');
+    s.className = 'love'; s.textContent = pick(['❤️', '💖', '💕', '💗', '🎉', '✨']); s.setAttribute('aria-hidden', 'true');
+    s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.fontSize = size * (0.7 + Math.random() * 0.6) + 'px';
+    s.style.setProperty('--dx', (Math.random() - 0.5) * 2 * spread + 'px');
+    s.style.setProperty('--dy', -rise * (0.7 + Math.random() * 0.6) + 'px');
+    s.style.setProperty('--r', (Math.random() - 0.5) * 60 + 'deg'); s.style.setProperty('--t', t + 's');
+    s.style.animationDelay = Math.random() * 0.12 + 's';
+    document.body.append(s); setTimeout(() => s.remove(), (t + 0.3) * 1000);
+  }
+}
+function pluie(k) {
+  for (let i = 0; i < k; i++) setTimeout(() => coeurs(Math.random() * innerWidth, innerHeight + 20, 1, { spread: 60, size: 30, rise: innerHeight + 80, t: 3 }), i * 40);
+}
+let ac;
+function bip(f, d = 0.08) {
+  try {
+    ac ||= new AudioContext();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = 'triangle'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d + 0.02);
+  } catch { /* pas de son */ }
+}
+
+function dire(photo, texte) {
+  $('#face').src = `img/${photo}.webp`;
+  const b = $('#bulle'); b.textContent = texte;
+  b.classList.remove('change'); void b.offsetWidth; b.classList.add('change');
+}
+function afficher() {
+  boite.style.setProperty('--n', (n / TOTAL).toFixed(3));
+  $('#compteur').innerHTML = n ? `${n}<small> / ${TOTAL}</small>` : '';
+  $('#barre').style.width = (n / TOTAL) * 100 + '%';
+  if (n) $('#astuce').textContent = 'Continue de taper ! 👆';
+}
+afficher();
+if (n) { const b = BLAGUES.filter(([k]) => k <= n).pop(); if (b) dire(b[1], b[2]); }
+
+boite.addEventListener('click', (e) => {
+  if (n >= TOTAL) return;
+  n++;
+  try { localStorage.setItem('cadeau-n', Math.min(n, TOTAL - 1)); } catch { /* pas grave */ }
+  boite.classList.remove('tape'); void boite.offsetWidth; boite.classList.add('tape');
+  const r = boite.getBoundingClientRect();
+  coeurs(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2, n % 10 === 0 ? 10 : 3);
+  bip(300 + n * 6);
+  if (navigator.vibrate) navigator.vibrate(12);
+  const b = BLAGUES.find(([k]) => k === n);
+  if (b) dire(b[1], b[2]);
+  afficher();
+  if (n === TOTAL) ouvrir();
+});
+
+function ouvrir() {
+  boite.classList.add('ouvre');
+  dire('fier', 'ENFIN !!! 🎉');
+  [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => bip(f, 0.18), i * 110));
+  const r = boite.getBoundingClientRect();
+  coeurs(r.left + r.width / 2, r.top + r.height / 2, 30, { spread: 200, size: 30, rise: 320, t: 1.8 });
+  setTimeout(() => { aller('e2'); pluie(40); }, 1300);
+}
+function aller(id) {
+  document.querySelectorAll('.ecran').forEach((s) => s.classList.toggle('actif', s.id === id));
+  window.scrollTo(0, 0);
+  if (id === 'e4') { pluie(70); try { localStorage.setItem('cadeau-n', TOTAL); } catch {} }
+}
+document.querySelectorAll('[data-vers]').forEach((b) => b.addEventListener('click', () => aller(b.dataset.vers)));
+$('#copier').addEventListener('click', async () => {
+  const url = $('#ouvrir').href;
+  try { await navigator.clipboard.writeText(url); $('#copier').textContent = 'Lien copié ✓'; }
+  catch { $('#copier').textContent = url; }
+});
+// déjà ouvert avant : on retombe directement sur le vrai cadeau
+try { if (localStorage.getItem('cadeau-n') == TOTAL) aller('e4'); } catch {}
+</script>
+</body>
+</html>
